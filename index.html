@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111018"><title>Dai AI Stories</title>
+<style>
+:root{--bg:#111018;--panel:#1c1a25;--panel2:#252231;--gold:#d7b77d;--muted:#a7a1b2;--text:#f7f2f5;--line:#383344;--lav:#b8a6d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#34283b 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#111018eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:14px 17px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:1.5px}.brand span{color:var(--gold)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+button,select,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:11px 14px}
+main{max-width:980px;margin:auto;padding:22px 16px 100px}.hero{border:1px solid #51445c;border-radius:24px;padding:25px 22px;background:linear-gradient(125deg,#302638,#191722 62%,#403148);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:20px;top:2px;font-size:130px;color:#d7b77d20}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}h1{font:36px Georgia,serif;margin:12px 0 8px;max-width:500px}p{color:#c3bdca;line-height:1.55}.hero p{max-width:470px;font-size:14px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{font-size:11px;border:1px solid #74627c;border-radius:99px;padding:7px 11px;color:#e8d9f2}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:27px 0 13px}.sectionhead h2{font:23px Georgia,serif;margin:0}.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.char{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}.portrait{height:170px;position:relative;display:flex;align-items:end;padding:14px;background:radial-gradient(circle at 52% 24%,#b6a3b9 0,#594b62 20%,#262231 54%,#17151e 100%);isolation:isolate}.portrait:before{content:"";position:absolute;width:108px;height:130px;left:50%;transform:translateX(-50%);bottom:-9px;border-radius:48% 48% 24% 24%;background:linear-gradient(110deg,#17151d,#35303d 48%,#111018);box-shadow:0 -10px 25px #0b0a0e;z-index:-1}.portrait:after{content:"";position:absolute;width:86px;height:105px;left:50%;transform:translateX(-50%);bottom:54px;border-radius:48% 48% 42% 42%;background:linear-gradient(110deg,#d5b8a9,#9e7d78 58%,#59454d);box-shadow:0 0 0 12px #18151f;z-index:-1}.portrait b{font:12px Georgia,serif;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000}.char:nth-child(2) .portrait{background:radial-gradient(circle at 52% 24%,#c4a9a1,#72505b 25%,#28202c 65%)}.char:nth-child(3) .portrait{background:radial-gradient(circle at 52% 24%,#b6c0c9,#536171 25%,#20232d 65%)}.char:nth-child(4) .portrait{background:radial-gradient(circle at 52% 24%,#c4b28f,#6b5942 25%,#24202a 65%)}
+.charbody{padding:12px}.charbody strong{font:17px Georgia,serif}.charbody small{display:block;color:var(--gold);margin-top:4px}.charbody p{font-size:11px;margin:7px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin-top:16px}.panel h3{font:20px Georgia,serif;margin:0 0 12px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;background:#12111a;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{background:linear-gradient(110deg,#b38e60,#e0c28d);border:0;color:#17131a;font-weight:700}.mode{display:flex;gap:8px}.mode button.active{border-color:var(--gold);color:var(--gold);background:#3a2e2c}
+#chat{display:none}.messages{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:5px 0}.bubble{max-width:88%;padding:12px 14px;border-radius:15px;background:#292534;color:#eee7ef;white-space:pre-wrap;line-height:1.5;font-size:14px}.bubble.me{align-self:flex-end;background:#4a3d50}.bubble.ai{align-self:flex-start}.chatbar{display:flex;gap:8px}.chatbar input{flex:1;min-width:0}.tiny{font-size:10px;color:var(--muted)}.hidden{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;background:#15131cf2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:6}nav button{border:0;background:transparent;font-size:11px;color:var(--muted);padding:7px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.portrait{height:230px}.hero{padding:38px}.messages{height:420px}}
+</style></head>
+<body>
+<header><div><div class="brand">DAI <span>AI</span> STORIES</div><div class="tag">A WORLD OF YOUR OWN</div></div><button onclick="showPersona()">✧ My Persona</button></header>
+<main>
+<section id="home">
+<div class="hero"><div class="eyebrow">INTERACTIVE AU EXPERIENCE</div><h1>Every story begins with you.</h1><p>Masuki dunia cerita interaktif. Temui karakter dengan kisah, rahasia, dan kepribadian mereka sendiri. Kamu menentukan ke mana cerita berjalan.</p><div class="pills"><span class="pill">✦ Character Chat</span><span class="pill">✦ Novel-style Story</span><span class="pill">✦ Create Your World</span></div></div>
+<div class="sectionhead"><h2>Meet the Characters</h2><small>Karakter fiksi dewasa</small></div>
+<div class="grid" id="cards"></div>
+<div class="panel"><h3>Create your own story</h3><div class="field"><label>Judul cerita</label><input id="storyTitle" placeholder="Contoh: After Midnight"></div><div class="field"><label>Latar dan premis cerita</label><textarea id="storyPremise" placeholder="Ceritakan dunia, hubungan, dan konflik yang kamu inginkan..."></textarea></div><button class="primary" onclick="startCustom()">Mulai cerita baru</button></div>
+</section>
+<section id="persona" class="hidden">
+<div class="sectionhead"><h2>My Persona</h2><small>Tokoh yang mewakilimu</small></div>
+<div class="panel"><h3>Build your appearance</h3><div class="two"><div class="field"><label>Nama persona</label><input id="pname" placeholder="Nama tokoh"></div><div class="field"><label>Usia (18+ untuk Mature)</label><input id="page" type="number" min="18" value="25"></div></div>
+<div class="field"><label>Rambut</label><input id="phair" placeholder="Panjang, hitam bergelombang..."></div><div class="two"><div class="field"><label>Warna mata</label><input id="peyes" placeholder="Cokelat gelap"></div><div class="field"><label>Gaya berpakaian</label><input id="poutfit" placeholder="Elegan, minimalis..."></div></div><div class="field"><label>Deskripsi visual / ciri khas</label><textarea id="pdesc" placeholder="Deskripsikan wajah, postur, aura, dan detail penampilan..."></textarea></div><div class="field"><label>Foto referensi (tersimpan hanya di perangkat ini)</label><input id="pfile" type="file" accept="image/*"></div><img id="preview" class="hidden" style="width:110px;height:130px;object-fit:cover;border-radius:14px"><button class="primary" onclick="savePersona()">Simpan persona</button><p class="tiny">Editor ini menyimpan deskripsi persona pada browser perangkatmu. Pengaturan avatar gambar belum menjadi generator gambar otomatis.</p></div>
+</section>
+<section id="chat">
+<div class="sectionhead"><div><h2 id="chatTitle">Your Story</h2><small id="chatSub">Interactive roleplay</small></div><button onclick="goHome()">← Kembali</button></div>
+<div class="panel"><div class="mode"><button id="normal" class="active" onclick="setMode('normal')">Normal</button><button id="mature" onclick="setMode('mature')">Mature 18+</button></div><div class="tiny" style="margin-top:8px">Mode Mature hanya untuk pengguna dewasa dan tetap mengikuti batasan konten layanan AI.</div><div id="messages" class="messages"></div><div class="chatbar"><input id="message" placeholder="Tulis respons atau aksi karaktermu..."><button class="primary" onclick="sendMessage()">Kirim</button></div></div>
+</section>
+</main>
+<nav><button onclick="goHome()">⌂<br>Home</button><button onclick="showPersona()">♙<br>Persona</button><button onclick="createChar()">＋<br>Create</button></nav>
+<script>
+const characters=[
+{name:"Adrian Wicaksana",role:"CEO • Slow-burn romance",desc:"Tenang, perfeksionis, dan sulit membaca perasaannya.",look:"black"},
+{name:"Arsen Wiratama",role:"Pengusaha • Enemies to lovers",desc:"Karismatik, tajam, dan selalu punya jawaban.",look:"red"},
+{name:"Dr. Nathaniel",role:"Dokter • Second chance",desc:"Hangat dan dewasa, menyimpan kisah masa lalu.",look:"blue"},
+{name:"Damar Prasetya",role:"Arsitek • Hidden feelings",desc:"Pendiam, observatif, dan penuh perhatian.",look:"gold"}];
+let selected=null,mode="normal",history=[],persona={};
+function renderCards(){document.getElementById("cards").innerHTML=characters.map((c,i)=>`<article class="char" onclick="selectChar(${i})"><div class="portrait"><b>✦ ${c.name.toUpperCase()}</b></div><div class="charbody"><strong>${c.name}</strong><small>${c.role}</small><p>${c.desc}</p></div></article>`).join("")}
+function selectChar(i){selected=characters[i].name;openChat(selected,characters[i].desc)}
+function openChat(title,desc){history=[];document.getElementById("home").classList.add("hidden");document.getElementById("persona").classList.add("hidden");document.getElementById("chat").style.display="block";document.getElementById("chatTitle").textContent=title;document.getElementById("chatSub").textContent=desc;document.getElementById("messages").innerHTML="";addBubble("ai",`Cerita dimulai. ${title} hadir di hadapanmu. Kamu bebas menentukan respons dan arah kisah ini.`)}
+function addBubble(who,text){const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;document.getElementById("messages").appendChild(d);d.scrollIntoView({block:"end",behavior:"smooth"})}
+function setMode(m){mode=m;document.getElementById("normal").classList.toggle("active",m==="normal");document.getElementById("mature").classList.toggle("active",m==="mature")}
+async function sendMessage(){const el=document.getElementById("message"),msg=el.value.trim();if(!msg)return;el.value="";addBubble("me",msg);history.push({role:"user",content:msg});addBubble("ai","Menulis kelanjutan cerita...");const box=document.getElementById("messages").lastChild;
+try{const p=persona.name?`${persona.name}, usia ${persona.age}; rambut ${persona.hair}; mata ${persona.eyes}; pakaian ${persona.outfit}; ${persona.desc}`:"Persona belum diatur";const r=await fetch("/api/roleplay",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg,character:selected,persona:p,mode,history:history.slice(-12,-1)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Gagal");box.textContent=data.reply;history.push({role:"assistant",content:data.reply})}catch(e){box.textContent="Belum tersambung ke AI: "+e.message+" Pastikan website sudah di-deploy dan API key telah dipasang."}}
+function goHome(){document.getElementById("chat").style.display="none";document.getElementById("persona").classList.add("hidden");document.getElementById("home").classList.remove("hidden")}
+function showPersona(){document.getElementById("home").classList.add("hidden");document.getElementById("chat").style.display="none";document.getElementById("persona").classList.remove("hidden")}
+function savePersona(){persona={name:val("pname"),age:val("page"),hair:val("phair"),eyes:val("peyes"),outfit:val("poutfit"),desc:val("pdesc")};localStorage.setItem("daiPersona",JSON.stringify(persona));alert("Persona tersimpan di browser ini.");}
+function val(id){return document.getElementById(id).value}
+function createChar(){const n=prompt("Nama karakter baru:");if(!n)return;const r=prompt("Profesi dan sifat singkat:")||"Karakter buatanmu";characters.push({name:n,role:r,desc:"Karakter yang kamu ciptakan.",look:"custom"});renderCards();goHome()}
+function startCustom(){selected=val("storyTitle")||"Cerita Baru";openChat(selected,val("storyPremise")||"Cerita orisinal pilihanmu.")}
+document.getElementById("pfile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=document.getElementById("preview");im.src=u;im.classList.remove("hidden")});
+try{persona=JSON.parse(localStorage.getItem("daiPersona")||"{}");for(const [k,id] of Object.entries({name:"pname",age:"page",hair:"phair",eyes:"peyes",outfit:"poutfit",desc:"pdesc"}))if(persona[k])document.getElementById(id).value=persona[k]}catch{}
+renderCards();document.getElementById("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
+</script></body></html>
